@@ -48,11 +48,11 @@ export default function LocationPage() {
           </div>
 
           <Reveal className="col-span-full xl:col-span-7">
-            {/* The 960 px encode: sharp at this size and a fraction of the 1080p file. */}
+            {/* 960 px web encode (under the host's 25 MiB per-file limit): shown at native size. */}
             <div className="mx-auto max-w-[60rem]">
               <LazyVideo
                 mode="film"
-                sources={[{ src: '/media/video/location-film-960.mp4', type: 'video/mp4' }]}
+                sources={[{ src: '/media/video/location-film.mp4', type: 'video/mp4' }]}
                 poster="/media/video/location-film-poster.jpg"
                 label="Purva Heritage location film"
                 className="aspect-video w-full bg-charcoal-700"

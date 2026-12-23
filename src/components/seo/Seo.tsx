@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router'
-import { getRouteMeta, SITE_URL } from '@/content/seo'
+import { getRouteMeta, OG_IMAGE, SITE_URL } from '@/content/seo'
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`)
@@ -32,7 +32,7 @@ export function Seo() {
   useEffect(() => {
     const meta = getRouteMeta(pathname)
     const url = SITE_URL + (meta.path === '/404' ? pathname : meta.path)
-    const image = SITE_URL + (meta.image ?? '/og-image.jpg')
+    const image = SITE_URL + (meta.image ?? OG_IMAGE.path)
 
     document.title = meta.title
     upsertMeta('name', 'description', meta.description)
@@ -41,6 +41,9 @@ export function Seo() {
     upsertMeta('property', 'og:description', meta.description)
     upsertMeta('property', 'og:url', url)
     upsertMeta('property', 'og:image', image)
+    upsertMeta('name', 'twitter:title', meta.title)
+    upsertMeta('name', 'twitter:description', meta.description)
+    upsertMeta('name', 'twitter:image', image)
     upsertCanonical(url)
   }, [pathname])
 

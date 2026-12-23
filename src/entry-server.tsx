@@ -7,11 +7,11 @@ import { StrictMode } from 'react'
 import { prerenderToNodeStream } from 'react-dom/static'
 import { StaticRouter } from 'react-router'
 import { App } from '@/app/App'
-import { getRouteMeta, routeMeta, SITE_URL } from '@/content/seo'
+import { getRouteMeta, OG_IMAGE, routeMeta, SITE_URL } from '@/content/seo'
 
 // Build-time module only (never hot-reloaded), so mixed exports are fine.
 // oxlint-disable-next-line react/only-export-components
-export { getRouteMeta, routeMeta, SITE_URL }
+export { getRouteMeta, OG_IMAGE, routeMeta, SITE_URL }
 
 // oxlint-disable-next-line react/only-export-components
 export async function render(url: string): Promise<string> {

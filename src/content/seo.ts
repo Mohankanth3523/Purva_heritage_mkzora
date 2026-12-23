@@ -7,8 +7,11 @@
 import { contact } from './contact'
 import { project } from './project'
 
-/** Replace with the production domain before launch. */
-export const SITE_URL = 'https://www.example.com'
+/** Set at build time from SITE_URL / CF_PAGES_URL (see vite.config.ts). */
+export const SITE_URL: string = __SITE_URL__
+
+/** Social share image (public/og-image.jpg), 1200 × 675. */
+export const OG_IMAGE = { path: '/og-image.jpg', width: 1200, height: 675, alt: 'Purva Heritage luxury apartments' }
 
 export interface RouteMeta {
   path: string
@@ -24,9 +27,9 @@ const suffix = `${project.name} by Puravankara`
 export const routeMeta: RouteMeta[] = [
   {
     path: '/',
-    title: `${project.name} | 2 & 3 BHK Residences on Hosur Road, Kudlu Gate`,
+    title: `${project.name} | Luxury 2 & 3 BHK Apartments on Hosur Road, Kudlu Gate`,
     description:
-      'A boutique G+19 tower of only 148 two and three bedroom residences on 1.68 acres, next to Kudlu Gate Metro Station on Hosur Road, Bengaluru. By Puravankara.',
+      'Luxury 2 & 3 BHK apartments by Puravankara: a boutique G+19 tower of only 148 homes on 1.68 acres, next to Kudlu Gate Metro Station, Hosur Road, Bengaluru.',
   },
   {
     path: '/residences',

@@ -12,7 +12,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = resolve(root, 'dist')
 const ssrEntry = pathToFileURL(resolve(root, 'dist-ssr/entry-server.js')).href
 
-const { render, routeMeta, getRouteMeta, SITE_URL } = await import(ssrEntry)
+const { render, routeMeta, getRouteMeta, OG_IMAGE, SITE_URL } = await import(ssrEntry)
+if (SITE_URL.includes('localhost')) console.warn('  ! SITE_URL is not set: canonical and Open Graph URLs point at localhost.')
 const template = await readFile(resolve(dist, 'index.html'), 'utf8')
 
 // Preload the two faces used above the fold (Cormorant 300 for display type,
@@ -26,7 +27,7 @@ const esc = (s) =>
 
 function headFor(meta, pathname) {
   const url = SITE_URL + pathname
-  const image = SITE_URL + (meta.image ?? '/og-image.jpg')
+  const image = SITE_URL + (meta.image ?? OG_IMAGE.path)
   return [
     ...preloadFonts,
     `<title>${esc(meta.title)}</title>`,
@@ -37,6 +38,17 @@ function headFor(meta, pathname) {
     `<meta property="og:description" content="${esc(meta.description)}" />`,
     `<meta property="og:url" content="${esc(url)}" />`,
     `<meta property="og:image" content="${esc(image)}" />`,
+    ...(meta.image
+      ? []
+      : [
+          `<meta property="og:image:width" content="${OG_IMAGE.width}" />`,
+          `<meta property="og:image:height" content="${OG_IMAGE.height}" />`,
+          `<meta property="og:image:type" content="image/jpeg" />`,
+        ]),
+    `<meta property="og:image:alt" content="${esc(OG_IMAGE.alt)}" />`,
+    `<meta name="twitter:title" content="${esc(meta.title)}" />`,
+    `<meta name="twitter:description" content="${esc(meta.description)}" />`,
+    `<meta name="twitter:image" content="${esc(image)}" />`,
   ].join('\n    ')
 }
 
@@ -62,6 +74,17 @@ const urls = routeMeta
   .filter((r) => !r.noindex)
   .map((r) => `  <url><loc>${SITE_URL}${r.path}</loc><lastmod>${today}</lastmod></url>`)
   .join('\n')
+await writeFile(resolve(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`)
+console.log('  wrote robots.txt')
+
+// Cloudflare Pages / Workers reject any single asset over 25 MiB: fail here instead.
+const { readdir: walk, stat } = await import('node:fs/promises')
+const LIMIT = 25 * 1024 * 1024
+for (const f of await walk(dist, { recursive: true })) {
+  const s = await stat(resolve(dist, f))
+  if (s.isFile() && s.size > LIMIT) throw new Error(`dist/${f} is ${(s.size / 1048576).toFixed(1)} MiB, over the 25 MiB per-file limit`)
+}
+
 await writeFile(
   resolve(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,

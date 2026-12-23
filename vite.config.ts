@@ -35,7 +35,16 @@ function prerenderedPreview(): Plugin {
  *                                    → server renderer used only at build time
  * - `node scripts/prerender.mjs`     → writes static HTML for every route (SEO)
  */
+/**
+ * Public site address, baked in at build time for canonical links, Open Graph
+ * tags, the sitemap and robots.txt. Set SITE_URL in the host's build settings
+ * (e.g. https://www.purvaheritage.com). On Cloudflare Pages it falls back to
+ * the deployment URL Cloudflare provides (CF_PAGES_URL).
+ */
+const siteUrl = (process.env.SITE_URL || process.env.CF_PAGES_URL || 'http://localhost:4173').replace(/\/+$/, '')
+
 export default defineConfig(({ isSsrBuild }) => ({
+  define: { __SITE_URL__: JSON.stringify(siteUrl) },
   plugins: [
     react(),
     tailwindcss(),

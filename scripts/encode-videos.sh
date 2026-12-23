@@ -41,18 +41,22 @@ encode_film () { # $1 source file, $2 slug, $3 max width, $4 poster time (s, def
 }
 
 if [ "$ONLY" = "showcase" ]; then encode_showcase; ls -lh "$OUT"/showcase-*; exit 0; fi
-# Gallery page: every film, plus a 960 px mobile encode of the 1080p location film.
+# Gallery, Location, home and Amenities films. Two-pass encodes at a fixed
+# bitrate so every file lands under ~24 MB: Cloudflare rejects any single asset
+# over 25 MiB, and the files are committed so the host can serve them.
+encode_sized() { # source, name, width, video kbps, poster seconds
+  local args=(-vf "scale=$3:-2" -c:v libx264 -profile:v high -preset medium -b:v "$4k" -maxrate "$(( $4 * 2 ))k" -bufsize "$(( $4 * 4 ))k")
+  ffmpeg -v error -y -i "$SRC/$1" "${args[@]}" -pass 1 -passlogfile "$OUT/.x264" -an -f mp4 /dev/null
+  ffmpeg -v error -y -i "$SRC/$1" "${args[@]}" -pass 2 -passlogfile "$OUT/.x264" -c:a aac -b:a 64k -movflags +faststart "$OUT/$2.mp4"
+  rm -f "$OUT"/.x264*
+  ffmpeg -v error -y -ss "$5" -i "$SRC/$1" -frames:v 1 -vf "scale='min(1280,iw)':-2" -q:v 3 "$OUT/$2-poster.jpg"
+}
 if [ "$ONLY" = "films" ]; then
-  # 1080p with a bitrate cap (plain CRF 23 produced 175 MB); poster: the tower marker over the metro at 1:16.
-  ffmpeg -v error -y -i "$SRC/PURVA HERITAGE LOCATION VIDEO HD.mp4" -vf "scale=1920:-2" -c:v libx264 -profile:v high -crf 26 \
-    -maxrate 3000k -bufsize 6000k -preset medium -c:a aac -b:a 128k -movflags +faststart "$OUT/location-film.mp4"
-  ffmpeg -v error -y -ss 76 -i "$SRC/PURVA HERITAGE LOCATION VIDEO HD.mp4" -frames:v 1 -vf "scale=1280:-2" -q:v 3 "$OUT/location-film-poster.jpg"
-  ffmpeg -v error -y -i "$SRC/PURVA HERITAGE LOCATION VIDEO HD.mp4" -vf "scale=960:-2" -c:v libx264 -profile:v high -crf 27 \
-    -maxrate 1100k -bufsize 2200k -preset medium -c:a aac -b:a 96k -movflags +faststart "$OUT/location-film-960.mp4"
-  encode_film "Walk through Video.mp4" walkthrough 848 141
-  encode_film "Sustainability Video.mp4" sustainability 848 224
+  encode_sized "PURVA HERITAGE LOCATION VIDEO HD.mp4" location-film 960 680 76
+  encode_sized "Walk through Video.mp4" walkthrough 848 900 141
+  encode_sized "Sustainability Video.mp4" sustainability 848 740 224
   [ -f "$OUT/lifestyle.mp4" ] || encode_film "Lifystyle Video.mp4" lifestyle 848 116
-  ls -lh "$OUT"/*film* "$OUT"/walkthrough* "$OUT"/sustainability* "$OUT"/lifestyle*; exit 0
+  ls -lh "$OUT"/*.mp4; exit 0
 fi
 # Amenities page: the lifestyle film only (poster: the tree deck at 1:56).
 if [ "$ONLY" = "lifestyle" ]; then encode_film "Lifystyle Video.mp4" lifestyle 848 116; ls -lh "$OUT"/lifestyle*; exit 0; fi

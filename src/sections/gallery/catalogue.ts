@@ -110,7 +110,7 @@ export const catalogue: Entry[] = [
   image('architecture', 'clubhouse-plan', clubhousePlan, 'Ground floor clubhouse', 'Floor plan brochure p.9 · Indicative', 'Ground floor clubhouse plan with room names and sizes', { wide: true }),
 
   // Films
-  film('location-film', 'Location film', '4:14', 'Purva Heritage location film · with sound', 'Purva Heritage location film', true),
+  film('location-film', 'Location film', '4:14', 'Purva Heritage location film · with sound', 'Purva Heritage location film'),
   film('walkthrough', 'Walk-through film', '3:11', `Walk-through film · with sound · ${ai}`, 'Walk-through of a Purva Heritage home'),
   film('lifestyle', 'Lifestyle film', '2:48', `Lifestyle film · with sound · ${ai}`, 'Purva Heritage lifestyle film'),
   film('sustainability', 'Sustainability film', '3:53', `Sustainability film · with sound · ${ai}`, 'Purva Heritage sustainability film'),
