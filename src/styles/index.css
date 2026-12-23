@@ -1,0 +1,217 @@
+@import 'tailwindcss';
+
+/* Self-hosted fonts (Latin subset only) */
+@import '@fontsource/cormorant-garamond/latin-300.css';
+@import '@fontsource/cormorant-garamond/latin-400.css';
+@import '@fontsource/cormorant-garamond/latin-400-italic.css';
+@import '@fontsource-variable/jost/index.css';
+
+/* Metric-matched fallbacks: until the webfonts arrive, local Times New Roman
+   and Arial are scaled to Cormorant and Jost's widths and line metrics, so the
+   swap does not reflow the page (no layout shift). Values measured from the
+   font files with fontTools. */
+@font-face {
+  font-family: 'Cormorant Fallback';
+  src: local('Times New Roman'), local('TimesNewRomanPSMT');
+  size-adjust: 94.76%;
+  ascent-override: 97.51%;
+  descent-override: 30.29%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Jost Fallback';
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 95.64%;
+  ascent-override: 111.88%;
+  descent-override: 39.21%;
+  line-gap-override: 0%;
+}
+
+/* ------------------------------------------------------------------
+   Design tokens — see "Website UI/UX design plan", Visual identity.
+   Contrast ratios are documented there; do not add colours ad hoc.
+   ------------------------------------------------------------------ */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-charcoal-900: #16171a;
+  --color-charcoal-700: #2a2b2f;
+  --color-ivory-50: #f6f1e7;
+  --color-ivory-200: #e8e0d0;
+  --color-stone-500: #5e5a54;
+  --color-stone-300: #a8a39a;
+  --color-gold-400: #c9b183;
+  --color-gold-700: #7a6140;
+  --color-error: #e8a29a;
+
+  --font-display: 'Cormorant Garamond', 'Cormorant Fallback', 'Times New Roman', serif;
+  --font-sans: 'Jost Variable', 'Jost Fallback', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Type scale: mobile value -> desktop value via clamp() */
+  --text-display: clamp(3.25rem, 1.6rem + 6.4vw, 6.5rem);
+  --text-display--line-height: 1;
+  --text-h1: clamp(2.5rem, 1.6rem + 3.4vw, 4rem);
+  --text-h1--line-height: 1.05;
+  --text-h2: clamp(2rem, 1.5rem + 1.9vw, 2.75rem);
+  --text-h2--line-height: 1.1;
+  --text-h3: clamp(1.5rem, 1.3rem + 0.6vw, 1.75rem);
+  --text-h3--line-height: 1.2;
+  --text-stat: clamp(3.5rem, 2.4rem + 3.8vw, 5.5rem);
+  --text-stat--line-height: 1;
+  --text-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --text-body--line-height: 1.65;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-button: 0.8125rem;
+
+  --tracking-label: 0.18em;
+  --tracking-button: 0.14em;
+
+  /* Editorial grid */
+  --container-site: 90rem; /* 1440px */
+  --spacing-gutter: 1.5rem;
+  --spacing-section: clamp(6rem, 4rem + 6vw, 10rem);
+  --spacing-nav: 4.5rem;
+
+  --radius-none: 0;
+  --radius-focus: 2px;
+
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.45, 0, 0.55, 1);
+
+  /* Hero scroll cue: a gold segment travels down a hairline. */
+  --animate-scroll-cue: scroll-cue 2.6s var(--ease-soft) infinite;
+  @keyframes scroll-cue {
+    0% { transform: translateY(-100%); }
+    60%, 100% { transform: translateY(200%); }
+  }
+
+  /* Header entrance on first load of the home page (after the hero intro).
+     `backwards`, not `both`: a transform left on the header after the
+     animation would make it the containing block of the fixed mobile menu. */
+  --animate-nav-in: nav-in 1.2s var(--ease-cinematic) 0.9s backwards;
+  @keyframes nav-in {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Floating WhatsApp button settles in once the page has painted. */
+  --animate-fab-in: fab-in 0.9s var(--ease-cinematic) 1.6s backwards;
+  @keyframes fab-in {
+    from { opacity: 0; transform: translateY(16px) scale(0.92); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: var(--spacing-nav);
+  }
+  body {
+    @apply bg-ivory-50 font-sans text-body font-light text-charcoal-900;
+  }
+  ::selection {
+    @apply bg-gold-400 text-charcoal-900;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-400);
+    outline-offset: 3px;
+    border-radius: var(--radius-focus);
+  }
+  img,
+  video {
+    @apply block max-w-full;
+  }
+}
+
+/* Lenis smooth scroll (desktop only; see SmoothScrollProvider) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* ── Loader (components/layout/Loader.tsx) ─────────────────────────── */
+.ph-seen [data-loader] {
+  display: none;
+}
+/* CSS entrances wait until the loader lifts (markIntroDone adds .ph-ready). */
+html:not(.ph-ready) .animate-nav-in,
+html:not(.ph-ready) .animate-fab-in {
+  animation-play-state: paused;
+}
+.loader {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1s var(--ease-cinematic) 0.15s;
+}
+.loader[data-phase='leaving'] {
+  clip-path: inset(0 0 100% 0);
+}
+.loader-content {
+  transition: opacity 0.5s var(--ease-soft), transform 0.8s var(--ease-cinematic);
+}
+.loader[data-phase='leaving'] .loader-content {
+  opacity: 0;
+  transform: translateY(-16px);
+}
+.loader-letter {
+  transform: translateY(105%);
+}
+.loader[data-fonts] .loader-letter {
+  animation: loader-rise 1s var(--ease-cinematic) both;
+}
+@keyframes loader-rise {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+.loader-sub {
+  opacity: 0;
+  transition: opacity 1s var(--ease-soft) 0.45s;
+}
+.loader[data-fonts] .loader-sub {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Utilities shared across sections */
+@utility label {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+@utility hairline {
+  border-color: color-mix(in srgb, var(--color-gold-400) 40%, transparent);
+}
+@utility grid-editorial {
+  display: grid;
+  column-gap: var(--spacing-gutter);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  @media (width >= 75rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#16171a" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Purva Heritage" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Loader shows once per session: mark repeat visits before first paint. -->
+    <script>try{if(sessionStorage.getItem('ph-seen'))document.documentElement.classList.add('ph-seen')}catch(e){}</script>
+    <!--app-head-->
+    <noscript>
+      <!-- Without JS, reveal animations never run: force animated blocks visible. -->
+      <style>[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}[data-intro-veil],[data-loader]{display:none!important}header,.animate-fab-in{animation:none!important}</style>
+    </noscript>
+  </head>
+  <body>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
