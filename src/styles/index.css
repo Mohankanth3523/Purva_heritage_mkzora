@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* The CRM has its own stylesheet (src/crm/crm.css). */
+@source not '../crm';
 
 /* Self-hosted fonts (Latin subset only) */
 @import '@fontsource/cormorant-garamond/latin-300.css';

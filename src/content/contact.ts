@@ -3,11 +3,11 @@
  * client. Every call and WhatsApp link on the site reads from here, so the
  * number cannot drift between pages.
  *
- * There is no enquiry backend: the site never sends or stores a visitor's
- * details. The enquiry form only composes a WhatsApp message that the visitor
- * reviews and sends themselves. Do not add copy that says otherwise until a
- * real backend exists.
+ * The enquiry form saves submissions to the sales CRM (functions/api/enquiry,
+ * stored in Cloudflare D1) only after the visitor ticks the consent box; the
+ * privacy policy describes this. WhatsApp and phone remain direct alternatives.
  */
+import { BUDGETS, CALL_TIMES, INTERESTS } from '@/crm/constants'
 
 export const contact = {
   /** As displayed everywhere on the site. */
@@ -25,9 +25,11 @@ export function whatsappHref(message: string = contact.whatsappMessage): string 
   return `${contact.whatsappBase}?text=${encodeURIComponent(message)}`
 }
 
+/** Shared with the CRM API, which accepts exactly these values. */
 export const enquiryOptions = {
-  interest: ['2 BHK', '3 BHK', '2 or 3 BHK'],
-  time: ['Morning', 'Afternoon', 'Evening'],
+  interest: INTERESTS,
+  budget: BUDGETS,
+  time: CALL_TIMES,
 } as const
 
 export interface EnquiryDraft {

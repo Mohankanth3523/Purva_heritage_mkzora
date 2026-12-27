@@ -37,8 +37,8 @@ const channels: Channel[] = [
   {
     key: 'form',
     label: 'Enquiry',
-    value: 'Write your enquiry',
-    hint: 'Choose a home type and a time to call, then send it on WhatsApp',
+    value: 'Request a call back',
+    hint: 'Leave your number and a good time to call; our sales team rings you back',
     icon: <ArrowUpRight aria-hidden strokeWidth={1.25} className="size-5" />,
     to: '/enquire',
   },

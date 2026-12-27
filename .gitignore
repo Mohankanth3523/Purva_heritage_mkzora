@@ -31,3 +31,7 @@ public/media/video/location-film-960.mp4
 public/media/video/*.tmp.mp4
 # Original of public/og-image.jpg
 Purva Heritage Luxury Apartments_og_image.png
+
+# Cloudflare local state and secrets
+.wrangler/
+.dev.vars

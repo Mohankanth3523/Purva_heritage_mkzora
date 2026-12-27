@@ -30,8 +30,8 @@ export default function EnquirePage() {
               <span className="block text-ivory-50/60 italic">about {project.name}</span>
             </h1>
             <p className="mt-8 max-w-md text-lg text-stone-300">
-              For apartment details and pricing, call or WhatsApp {contact.phone}, or write your enquiry here and
-              send it on WhatsApp.
+              For apartment details and pricing, call or WhatsApp {contact.phone}, or request a call back here and
+              our sales team will ring you.
             </p>
           </m.div>
 

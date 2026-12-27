@@ -83,6 +83,11 @@ export default defineConfig(({ isSsrBuild }) => ({
     rolldownOptions: isSsrBuild
       ? undefined
       : {
+          // Two pages: the public site and the staff CRM (/crm), bundled separately.
+          input: {
+            main: fileURLToPath(new URL('./index.html', import.meta.url)),
+            crm: fileURLToPath(new URL('./crm/index.html', import.meta.url)),
+          },
           output: {
             // Stable vendor chunks for long-term caching. Three.js is only ever
             // reached through a dynamic import, so its chunk stays lazy.

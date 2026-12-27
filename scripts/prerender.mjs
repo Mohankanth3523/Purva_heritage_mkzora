@@ -74,7 +74,7 @@ const urls = routeMeta
   .filter((r) => !r.noindex)
   .map((r) => `  <url><loc>${SITE_URL}${r.path}</loc><lastmod>${today}</lastmod></url>`)
   .join('\n')
-await writeFile(resolve(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`)
+await writeFile(resolve(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /crm/\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`)
 console.log('  wrote robots.txt')
 
 // Cloudflare Pages / Workers reject any single asset over 25 MiB: fail here instead.

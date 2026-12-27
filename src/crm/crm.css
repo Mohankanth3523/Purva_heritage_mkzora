@@ -1,0 +1,24 @@
+@import 'tailwindcss' source(none);
+@source './';
+@import '@fontsource-variable/jost/index.css';
+
+@theme {
+  --font-sans: 'Jost Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-plum-50: #f7f3fa;
+  --color-plum-100: #ede4f4;
+  --color-plum-200: #dccbe9;
+  --color-plum-400: #a27cc1;
+  --color-plum-500: #8458a8;
+  --color-plum-600: #6c4290;
+  --color-plum-700: #563573;
+  --color-plum-800: #3a2350;
+  --color-plum-900: #261736;
+  --color-plum-950: #1c1027;
+  --color-gold: #c9b183;
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-slate-50 text-slate-800; }
+  :focus-visible { outline: 2px solid var(--color-plum-500); outline-offset: 2px; }
+}
