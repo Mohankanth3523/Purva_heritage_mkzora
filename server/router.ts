@@ -58,6 +58,8 @@ export async function handle(req: Request, env: Env): Promise<Response> {
   } catch (e) {
     if (e instanceof HttpError) return json({ error: e.message, fields: e.fields }, e.status)
     console.error(e)
+    if (/no such table/i.test(String((e as Error)?.message ?? e)))
+      return json({ error: 'Database tables are not created yet. Run migrations/0001_crm.sql in the D1 console.' }, 500)
     return json({ error: 'Something went wrong. Please try again.' }, 500)
   }
 }
