@@ -7,5 +7,5 @@ compatibility_date = "2026-12-01"
 binding = "DB"
 database_name = "purva-heritage-crm"
 # Replace with the id printed by: npx wrangler d1 create purva-heritage-crm
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "59714d24-1cf5-4570-9fdc-b498ebaf07d5"
 migrations_dir = "migrations"
